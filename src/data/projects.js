@@ -2,6 +2,98 @@ export const categories = ["All", "Software Development", "Cloud", "Machine Lear
 
 export const projects = [
   {
+    slug: "ecovoltex-certificate-dashboard",
+    name: "Eco Voltex Client Certificate Dashboard",
+    tagline: "A live client portal where Eco Voltex customers view and download their electrical certificates, with an admin system behind it.",
+    year: "2026",
+    role: "Partner & Software Developer",
+    status: "DEPLOYED — LIVE",
+    categories: ["Software Development", "Cloud"],
+    cover: { icon: "shield-check", gradient: "from-mint to-cyan" },
+    techStack: ["React", "Vercel", "Node.js", "AWS Lambda", "API Gateway", "S3", "SES", "MongoDB Atlas"],
+    overview: "A production web application with separate admin and client portals. Admin uploads certificates against a client and property address; clients sign in to view, download and track expiry dates for their own certificates.",
+    problem: "Electrical certificates such as EICRs were shared manually, making it hard for clients to find current documents and for the company to track what was expiring.",
+    solution: "Built one role-based React app deployed on Vercel, backed by serverless AWS Lambdas and API Gateway, MongoDB Atlas for data, S3 for certificate PDFs and SES for account and expiry emails from the company address.",
+    architecture: "React app (Vercel) \u2192 API Gateway \u2192 AWS Lambda \u2192 MongoDB Atlas + S3 documents + SES email",
+    features: [
+      "Admin portal: clients, property addresses, certificate upload and audit history",
+      "Client portal: my certificates, inline PDF view and download, expiry alerts",
+      "Secure username/password login with forced password change on first sign-in",
+      "Forgot-password codes and notifications by email",
+      "Fully responsive, matching the Eco Voltex brand"
+    ],
+    challenges: [
+      "Designing a simple first-login flow clients can use without support.",
+      "Keeping the whole system on free/low-cost tiers without losing reliability."
+    ],
+    results: [
+      "Live in production and tested end to end with real admin and client accounts.",
+      "Clients can now self-serve their certificates instead of asking by email."
+    ],
+    future: [
+      "Automatic expiry reminder emails before certificates run out.",
+      "More certificate types and reporting for the admin team."
+    ]
+  },
+  {
+    slug: "ecovoltex-expense-system",
+    name: "Eco Voltex Expense & Receipt Management System",
+    tagline: "An internal system for recording company expenses and receipts in one place.",
+    year: "2026",
+    role: "Partner & Software Developer",
+    status: "INTERNAL BUSINESS SYSTEM",
+    categories: ["Software Development", "Cloud"],
+    cover: { icon: "receipt", gradient: "from-amber to-mint" },
+    techStack: ["React", "Node.js", "MongoDB Atlas", "AWS"],
+    overview: "An internal expense and receipt management system built for Eco Voltex to keep business spending records organised.",
+    problem: "Receipts and expense records spread across paper and messages are hard to track at month end.",
+    solution: "Built a web application to record expenses with their receipts centrally, backed by a cloud API and database.",
+    architecture: "Web frontend \u2192 API \u2192 MongoDB Atlas",
+    features: [
+      "Central expense records",
+      "Receipt management",
+      "Cloud-hosted application services"
+    ],
+    challenges: [
+      "Keeping entry fast enough for everyday use on site and in the office."
+    ],
+    results: [
+      "Delivered a dedicated expense and receipt system for internal company use."
+    ],
+    future: [
+      "Monthly summaries and export for accounting."
+    ]
+  },
+  {
+    slug: "ecovoltex-attendance-system",
+    name: "Eco Voltex Attendance Management System",
+    tagline: "Employee attendance tracking with a dedicated frontend and backend API.",
+    year: "2026",
+    role: "Partner & Software Developer",
+    status: "INTERNAL BUSINESS SYSTEM",
+    categories: ["Software Development", "Cloud"],
+    cover: { icon: "clock", gradient: "from-violet to-mint" },
+    techStack: ["React", "Node.js", "Express.js", "MongoDB Atlas"],
+    overview: "An attendance management system for Eco Voltex, split into a React frontend and a Node.js backend API.",
+    problem: "Manual attendance records are error-prone and hard to review across jobs and sites.",
+    solution: "Built a web frontend for recording and reviewing attendance, backed by a separate API service and database.",
+    architecture: "React frontend \u2192 Node.js/Express API \u2192 MongoDB Atlas",
+    features: [
+      "Attendance recording and review",
+      "Separate frontend and backend services",
+      "API-backed data access"
+    ],
+    challenges: [
+      "Structuring attendance data so daily and monthly views stay consistent."
+    ],
+    results: [
+      "Delivered a dedicated attendance system for internal company use."
+    ],
+    future: [
+      "Reports and exports for payroll review."
+    ]
+  },
+  {
     slug: "ecovoltex-website",
     name: "Eco Voltex Corporate Website",
     tagline: "The public-facing website for Eco Voltex's electrical, fire safety, CCTV, and maintenance services.",
@@ -287,48 +379,6 @@ export const projects = [
     ]
   },
   {
-    slug: "rideshare-fyp",
-    name: "RideShare",
-    tagline: "A full Uber/Careem-style ride-hailing platform, built solo as a Final Year Project.",
-    year: "2024–2025",
-    role: "Sole Developer",
-    status: "ACADEMIC — GRADE A",
-    categories: ["Software Development"],
-    cover: { icon: "map", gradient: "from-violet to-cyan" },
-    techStack: ["React Native", "Node.js", "Express.js", "MongoDB", "Google Maps API", "Socket.io", "JWT Auth"],
-    overview:
-      "RideShare is a complete ride-hailing system covering both sides of the marketplace: riders booking trips and drivers fulfilling them, with an admin layer to run the business in between. Built end-to-end for my final year project, it mirrors the core mechanics of apps like Uber and Careem rather than a simplified classroom version.",
-    problem:
-      "Most student ride-sharing projects stop at a booking form. The brief I set myself was harder: two live mobile apps that need to agree, in real time, on where a car is, whether a rider has been picked up, and how much the trip costs — all while staying in sync through a single backend.",
-    solution:
-      "I split the system into three surfaces sharing one API: a passenger app for booking and tracking, a driver app for accepting rides and updating location, and an admin dashboard for oversight. A Node.js/Express backend handles auth, ride state, and location updates, with MongoDB storing users, rides, and driver positions. Live location moves over Socket.io so both apps see the same trip update within a second of it happening.",
-    architecture:
-      "Passenger App and Driver App (React Native) → REST + WebSocket API (Node.js/Express) → MongoDB. A ride-matching service assigns nearby drivers; a location service streams GPS pings from the driver app, fans them out over Socket.io to the passenger app, and persists trip history to MongoDB.",
-    features: [
-      "Passenger booking flow with fare estimate before confirming",
-      "Live driver location tracking on the passenger's map during a trip",
-      "Driver app with accept/reject and turn-by-turn pickup routing",
-      "Admin dashboard for monitoring active rides, drivers, and users",
-      "JWT-based authentication for both rider and driver accounts",
-      "Ride history and basic fare/payment workflow",
-    ],
-    challenges: [
-      "Keeping two independently-running mobile apps consistent on ride state without a shared client store — solved with the backend as the single source of truth and short-poll fallbacks around the socket connection.",
-      "Google Maps API rate limits during testing, which pushed me to cache route calculations and only re-request when a driver's position moved past a distance threshold.",
-      "Battery drain from continuous GPS polling on the driver app, addressed by adjusting location update frequency based on trip state (idle vs. en route).",
-    ],
-    results: [
-      "Delivered a working three-app system (passenger, driver, admin) as a solo build within the FYP timeline",
-      "Achieved sub-second location propagation between driver and passenger apps in testing",
-      "Graded as a top final year project for technical completeness",
-    ],
-    future: [
-      "Add a proper payment gateway (Stripe) instead of the current cash/manual settlement flow",
-      "Introduce driver ratings and a dispute-resolution flow in the admin dashboard",
-      "Move location updates to a lighter protocol for battery efficiency at scale",
-    ],
-  },
-  {
     slug: "earthquake-prediction",
     name: "Earthquake Magnitude Prediction",
     tagline: "Predicting earthquake magnitude from historical seismic and geological plate data.",
@@ -482,17 +532,16 @@ export const projects = [
     ],
   },
   {
-    slug: "sipup-analytics",
-    name: "SipUp Retail Analytics & Inventory Platform",
+    slug: "retail-analytics-platform",
+    name: "Retail Analytics & Inventory Platform",
     tagline: "A retail analytics platform bringing sales, inventory movements, and store performance into one operational view.",
     year: "2026",
     role: "Software Developer",
     status: "DEPLOYED — LIVE",
     categories: ["Software Development", "Data Visualization"],
-    externalUrl: "https://analytics.sipup.co.uk/",
     cover: { icon: "bar-chart", gradient: "from-cyan to-mint" },
     techStack: ["React", "Analytics Dashboards", "Inventory Management", "Data Reporting", "Excel Export"],
-    overview: "SipUp is a retail analytics and inventory platform designed to help teams review sales activity, monitor stock, and make operational decisions using a centralised view of business data.",
+    overview: "A retail analytics and inventory platform designed to help teams review sales activity, monitor stock, and make operational decisions using a centralised view of business data.",
     problem: "Retail operations can become difficult to oversee when sales activity, stock adjustments, and store-level reporting are spread across separate workflows.",
     solution: "The platform brings key operational information into a single interface, helping users review sales performance, follow inventory changes, and export reports for further analysis.",
     architecture: "Retail and EPOS data → application data layer → analytics and inventory views → reporting and export",
